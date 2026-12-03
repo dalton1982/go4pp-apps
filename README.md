@@ -40,3 +40,6 @@ Read the [package format and troubleshooting guide](https://go4pp.com/rede/apps/
 
 [Apache License 2.0](LICENSE). Each app's NOTICE is included in its directory and release package.
 
+## Run the Go4pp public portal on your machine
+
+[Download the portal server ZIP](server/go4pp-public-portal-0.1.0.zip) and [verify its SHA-256](server/SHA256SUMS.txt). Extract it and run `node server.mjs` using Node.js 22. The local portal includes public guides, built-in app downloads and the Shopping. It has a public read-only profile.
