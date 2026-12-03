@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Open a WhatsApp chat without saving a contact.">
+  <meta name="referrer" content="no-referrer">
+  <title>OpenWp</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./openwp.css">
+  <script type="module" src="./openwp.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell header-content">
+      <a class="brand" href="./" aria-label="OpenWp">
+        <img src="./icon-192.png" width="35" height="35" alt="">
+        <span>OpenWp</span>
+      </a>
+      <nav class="toolbar" aria-label="Tools" data-aria="toolbar">
+        <label class="language">
+          <span class="visually-hidden" data-copy="language">Language</span>
+          <select id="language">
+            <option value="auto" data-copy="automatic">Automatic</option>
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+        <button id="install" class="quiet-button" type="button" aria-controls="install-help" aria-expanded="false" data-copy="install">Install</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="install-help" id="install-help" hidden>
+      <p data-copy="installInstructions">Use your browser menu to install the app. On iPhone or iPad, open Safari’s Share menu and choose Add to Home Screen.</p>
+    </aside>
+    <div class="layout">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title"><span data-copy="headline">Open a chat.</span> <em data-copy="subheadline">Skip saving the contact.</em></h1>
+        <p class="description" data-copy="description">Enter a number and open its conversation in WhatsApp.</p>
+      </section>
+
+      <section class="composer" aria-labelledby="form-title">
+        <h2 id="form-title" data-copy="formTitle">Chat details</h2>
+        <form id="chat-form" novalidate autocomplete="off">
+          <div class="field">
+            <label for="phone" data-copy="phoneLabel">Phone number</label>
+            <input id="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="32" required
+              aria-describedby="phone-help" placeholder="+55 11 …">
+            <p class="hint" id="phone-help" data-copy="phoneHint">Include the country code and area code.</p>
+            <p class="error" id="phone-error" role="status" hidden data-copy="invalidPhone">Enter 7 to 15 digits starting with the country code.</p>
+          </div>
+          <div class="field">
+            <label for="message"><span data-copy="messageLabel">Message</span> <span class="optional" data-copy="optional">Optional</span></label>
+            <textarea id="message" rows="3" maxlength="1500" placeholder="What would you like to say?" data-placeholder="messagePlaceholder"></textarea>
+          </div>
+          <a class="open-button" id="open-chat" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">
+            <span data-copy="openChat">Open WhatsApp</span><span aria-hidden="true">↗</span>
+          </a>
+          <p class="privacy" data-copy="privacy">Your number and message stay in this tab until you open WhatsApp.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <a href="../" data-copy="shopping">Go4pp Shopping</a>
+    <a href="https://github.com/swarupbhc/OpenWp" target="_blank" rel="noopener noreferrer" data-copy="upstream">OpenWp project</a>
+  </footer>
+</body>
+</html>
