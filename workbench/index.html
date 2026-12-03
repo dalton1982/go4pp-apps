@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-app="lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111615">
+  <meta name="description" content="Read the public RLA ledger and verify a SHA-256 locally.">
+  <title>RLA Workbench</title>
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./shared.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a href="./index.html" class="identity"><img src="./icon-192.png" alt="" width="36" height="36">RLA Lab</a>
+    <div class="bar-actions">
+      <label><span data-copy="language">Language</span>
+        <select id="language">
+          <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option>
+        </select>
+      </label>
+      <button type="button" id="install" class="button" data-copy="install" hidden>Install</button>
+    </div>
+  </header>
+  <main>
+    <div class="hero"><h1>RLA Workbench</h1><p data-copy="intro">Read the public RLA ledger and check the SHA-256 of an individual file on your device.</p></div>
+    <div class="stack">
+      <section class="panel" aria-labelledby="ledger-title">
+        <div class="panel-head">
+          <h2 id="ledger-title" data-copy="ledger">Public ledger</h2>
+          <button type="button" id="refresh" class="button" data-copy="refresh">Refresh</button>
+        </div>
+        <dl class="metrics">
+          <div><dt data-copy="chain">Chain</dt><dd id="chain">—</dd></div>
+          <div><dt data-copy="height">Block height</dt><dd id="height">—</dd></div>
+          <div><dt data-copy="protocol">Protocol</dt><dd id="protocol">—</dd></div>
+          <div><dt data-copy="validators">Validators</dt><dd id="validators">—</dd></div>
+        </dl>
+        <div class="fingerprint"><span data-copy="genesis">Genesis SHA-256</span><code id="genesis">—</code></div>
+        <p class="status" id="ledger-status" role="status"></p>
+        <a href="https://go4pp.com/rede/estado/" target="_blank" rel="noopener noreferrer" data-copy="ledgerLink">Open public network status</a>
+      </section>
+      <section class="panel" aria-labelledby="checksum-title">
+        <h2 id="checksum-title" data-copy="heading">Verify a file</h2>
+        <p class="note" data-copy="privacy">Files stay on this device. Compare the result with a digest from a trusted source.</p>
+        <div class="fields">
+          <label><span data-copy="file">Choose a file</span><input id="file" type="file"></label>
+          <label><span data-copy="expected">Expected SHA-256 (optional)</span><input id="expected" type="text" maxlength="66" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <output id="checksum" for="file" hidden></output>
+        <p class="status" id="file-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

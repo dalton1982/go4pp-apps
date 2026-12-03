@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OdVD/x/KsdVD6JNwmtoNEVYli6dqci+awfrkpTmubj4='; style-src 'sha256-yyjoe2ep04jieYq/r2MqWlyYVDdw9MyZmAag3VSZSzM='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RLA Checksum</title>
+<link rel="icon" href="data:,">
+<style>:root { color-scheme: dark; --page:#121918; --panel:#192422; --text:#f3faf5; --muted:#b1c8bc; --line:#405d52; --bright:#a4ebc1; }
+* { box-sizing:border-box; }
+body { background:var(--page); color:var(--text); font:1rem/1.55 "Trebuchet MS",Verdana,sans-serif; margin:0; }
+main { width:min(100% - 32px,660px); margin:clamp(24px,6vw,64px) auto; }
+header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+header strong { font:700 .82rem/1.3 Consolas,monospace; color:var(--bright); letter-spacing:.04em; }
+header label { font-size:.9rem; color:var(--muted); }
+h1 { font:500 clamp(2.45rem,9vw,4rem)/.99 Georgia,serif; letter-spacing:-.055em; margin:34px 0 14px; }
+p { margin:0; }
+.intro { color:var(--muted); max-width:48ch; margin-bottom:22px; }
+section { border:1px solid var(--line); border-top:3px solid var(--bright); border-radius:14px; background:var(--panel); padding:clamp(16px,5vw,28px); }
+.fields { display:grid; gap:15px; }
+.field { display:grid; gap:5px; }
+input, select { font:inherit; color:var(--text); background:var(--page); border:1px solid var(--line); border-radius:6px; padding:8px 10px; min-width:0; max-width:100%; }
+input[type=file] { padding:6px; }
+input::file-selector-button { font:inherit; border:0; border-radius:4px; margin-inline-end:8px; padding:4px 8px; background:var(--line); color:var(--text); }
+input:focus-visible, select:focus-visible { outline:2px solid var(--bright); outline-offset:3px; }
+.result { border-top:1px solid var(--line); margin-top:18px; padding-top:14px; }
+.result p { color:var(--muted); font-size:.92rem; }
+output { display:block; color:var(--bright); font:1rem/1.55 Consolas,monospace; overflow-wrap:anywhere; margin-top:4px; }
+#state { min-height:1.55em; margin-top:12px; color:var(--muted); }
+#state[data-tone=error] { color:#ffaca6; }
+#state[data-tone=success] { color:var(--bright); }
+[hidden] { display:none!important; }</style>
+</head>
+<body>
+<main>
+  <header>
+    <strong>RLA Checksum</strong>
+    <label><span data-copy="language">Language</span>
+      <select id="language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+      </select>
+    </label>
+  </header>
+  <h1 data-copy="title">Verify a file</h1>
+  <p class="intro" data-copy="intro">Calculate a SHA-256 digest and compare it with a trusted value. Your file stays on this device.</p>
+  <section aria-label="SHA-256">
+    <div class="fields">
+      <label class="field"><span data-copy="file">File (up to 256 MiB)</span><input type="file" id="file"></label>
+      <label class="field"><span data-copy="expected">Expected SHA-256 (optional)</span>
+        <input type="text" id="expected" maxlength="76" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div class="result" hidden><p data-copy="result">Calculated SHA-256</p><output id="digest" for="file"></output></div>
+    <p id="state" role="status"></p>
+  </section>
+</main>
+<script>(() => {
+  "use strict";
+  const translations = {
+    en: { language:"Language", title:"Verify a file", intro:"Calculate a SHA-256 digest and compare it with a trusted value. Your file stays on this device.", file:"File (up to 256 MiB)", expected:"Expected SHA-256 (optional)", result:"Calculated SHA-256", pending:"Calculating SHA-256…", complete:"SHA-256 calculated.", match:"The SHA-256 matches.", mismatch:"The SHA-256 differs.", invalid:"Enter a 64-character hexadecimal SHA-256.", limit:"Choose a file that is 256 MiB or smaller.", insecure:"Open the app over HTTPS, localhost, or as a local file in a compatible browser.", error:"Unable to read or hash this file." },
+    es: { language:"Idioma", title:"Verificar un archivo", intro:"Calcula un SHA-256 y compáralo con un valor de confianza. Tu archivo permanece en este dispositivo.", file:"Archivo (hasta 256 MiB)", expected:"SHA-256 esperado (opcional)", result:"SHA-256 calculado", pending:"Calculando SHA-256…", complete:"SHA-256 calculado.", match:"El SHA-256 coincide.", mismatch:"El SHA-256 es diferente.", invalid:"Introduce un SHA-256 hexadecimal de 64 caracteres.", limit:"Selecciona un archivo de hasta 256 MiB.", insecure:"Abre la aplicación por HTTPS, localhost o como archivo local en un navegador compatible.", error:"No se pudo leer el archivo o calcular su SHA-256." },
+    pt: { language:"Idioma", title:"Verificar um arquivo", intro:"Calcule o SHA-256 e compare com um valor confiável. Seu arquivo fica neste dispositivo.", file:"Arquivo (até 256 MiB)", expected:"SHA-256 esperado (opcional)", result:"SHA-256 calculado", pending:"Calculando SHA-256…", complete:"SHA-256 calculado.", match:"O SHA-256 confere.", mismatch:"O SHA-256 é diferente.", invalid:"Informe um SHA-256 hexadecimal de 64 caracteres.", limit:"Selecione um arquivo de até 256 MiB.", insecure:"Abra o app por HTTPS, localhost ou como arquivo local em um navegador compatível.", error:"Não foi possível ler o arquivo ou calcular seu SHA-256." },
+  };
+  const language = document.querySelector("#language");
+  const input = document.querySelector("#file");
+  const expected = document.querySelector("#expected");
+  const output = document.querySelector("#digest");
+  const result = document.querySelector(".result");
+  const status = document.querySelector("#state");
+  const pattern = /^[0-9a-f]{64}$/i;
+  let digest;
+  let processingState;
+  language.value = (navigator.languages || [navigator.language])
+    .map(value => value.split("-")[0].toLowerCase())
+    .find(value => Object.hasOwn(translations, value)) || "en";
+
+  function render() {
+    const copy = translations[language.value];
+    document.documentElement.lang = language.value;
+    for (const element of document.querySelectorAll("[data-copy]")) {
+      element.textContent = copy[element.dataset.copy];
+    }
+    const target = expected.value.trim().toLowerCase();
+    const invalid = target && !pattern.test(target);
+    expected.setAttribute("aria-invalid", invalid ? "true" : "false");
+    const comparison = digest && (invalid ? "invalid" : !target ? "complete" : target === digest ? "match" : "mismatch");
+    const state = processingState || comparison;
+    result.hidden = !digest;
+    output.textContent = digest || "";
+    status.textContent = state ? copy[state] : "";
+    status.dataset.tone = ["invalid", "mismatch", "limit", "error", "insecure"].includes(state) ? "error" :
+      state === "match" ? "success" : "";
+  }
+
+  async function calculate() {
+    const file = input.files[0];
+    digest = null;
+    processingState = null;
+    if (!file) { render(); return; }
+    if (!globalThis.crypto?.subtle) { processingState = "insecure"; render(); return; }
+    if (file.size > 256 * 1024 ** 2) { processingState = "limit"; render(); return; }
+
+    input.disabled = true;
+    processingState = "pending";
+    render();
+    try {
+      const bytes = await file.arrayBuffer();
+      const buffer = await crypto.subtle.digest("SHA-256", bytes);
+      digest = Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2, "0")).join("");
+      processingState = null;
+    } catch {
+      processingState = "error";
+    } finally {
+      input.disabled = false;
+      render();
+    }
+  }
+  input.addEventListener("change", calculate);
+  expected.addEventListener("input", render);
+  language.addEventListener("change", render);
+  render();
+})();</script>
+</body>
+</html>

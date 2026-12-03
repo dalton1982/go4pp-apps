@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-app="claquete">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111615">
+  <meta name="description" content="An installable shortcut to your own Claquete instance.">
+  <title>Claquete Launcher</title>
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./shared.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body class="launcher">
+  <header class="bar">
+    <a href="./index.html" class="identity"><img src="./icon-192.png" alt="" width="36" height="36">Claquete</a>
+    <div class="bar-actions">
+      <label><span data-copy="language">Language</span>
+        <select id="language">
+          <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option>
+        </select>
+      </label>
+      <button type="button" id="install" class="button" data-copy="install" hidden>Install</button>
+    </div>
+  </header>
+  <main>
+    <div class="hero"><h1>Claquete Launcher</h1><p data-copy="intro">Open your own instance from this browser or installed shortcut.</p></div>
+    <div class="stack">
+      <section class="panel" aria-labelledby="instance-title">
+        <h2 id="instance-title" data-copy="heading">Your instance</h2>
+        <p class="note" id="instance-note" data-copy="note">Use an HTTPS address without credentials or query parameters. You sign in on the instance itself.</p>
+        <form class="launch-form" novalidate>
+          <label><span data-copy="label">Instance address</span>
+            <input id="instance" type="url" placeholder="https://" aria-describedby="instance-note" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          </label>
+          <div class="actions">
+            <button type="submit" class="button primary" data-copy="save">Save address</button>
+            <a id="open" class="button" target="_blank" rel="noopener noreferrer" data-copy="open" hidden>Open instance</a>
+            <button id="forget" type="button" class="button" data-copy="clear" hidden>Forget address</button>
+          </div>
+        </form>
+        <p class="status" id="settings-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

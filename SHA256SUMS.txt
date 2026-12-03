@@ -1,0 +1,4 @@
+ed8962a299160422adda7730c50aea979a8e2876dc3afb14d849abda139b9424  go4pp-claquete-launcher-1.0.0.zip
+578c3bbe658484b7f5832ef284e72e5feec9bc6ed570f7a4571b5d788e4024b6  go4pp-maestro-launcher-1.0.0.zip
+a456058fedb0d73f8083dea0bae88dbd5ff9206e28d77d46c3e7933bed50f226  go4pp-rla-workbench-1.0.0.zip
+188c82fdaaa900000d0fd414102462a7c431d0eebc462753570fa18fb64b8d4f  rla-checksum-1.0.0.zip
