@@ -1,0 +1,14 @@
+# IT-Tools 2024.10.22-7ca5933
+
+The official IT-Tools image serves the browser toolbox on loopback. The release image index is pinned by SHA-256 and supports Linux amd64 and arm64. [Upstream release](https://github.com/CorentinTh/it-tools/releases/tag/v2024.10.22-7ca5933) [Upstream image definition](https://github.com/CorentinTh/it-tools/blob/v2024.10.22-7ca5933/Dockerfile)
+
+~~~sh
+docker compose config --quiet
+docker compose pull
+docker compose up -d --wait
+curl -fsS http://127.0.0.1:38080/ >/dev/null
+~~~
+
+Open http://127.0.0.1:38080/. The app serves static files over Nginx. No server account, password, or persistent Docker volume is required. Browser settings belong to the browser profile. Docker checks the local root page and shows health in "docker compose ps". Stop the service with "docker compose down".
+
+The Go4pp setup files in this package use Apache-2.0. Upstream software is fetched from the project repositories and registries named in the guide and retains its upstream license.

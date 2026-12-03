@@ -1,0 +1,19 @@
+# Uptime Kuma 2.5.13
+
+A local installation using Uptime Kuma's official slim rootless image. The multi-platform image index is pinned by SHA-256 and supports Linux amd64 and arm64. [Release](https://github.com/louislam/uptime-kuma/releases/tag/2.5.13) [Official image tags](https://github.com/louislam/uptime-kuma/wiki/Docker-Tags)
+
+Run the following from this directory using Node.js and Docker Compose v2. Generate the first owner's password in a private directory. The exclusive write stops if a password already exists.
+
+~~~sh
+node -e "const f=require('node:fs'); const c=require('node:crypto'); f.mkdirSync('.local',{recursive:true,mode:448}); f.writeFileSync('.local/owner-password.txt',c.randomBytes(24).toString('base64url')+'\n',{flag:'wx',mode:384})"
+docker compose config --quiet
+docker compose pull
+docker compose up -d --wait
+curl -fsSL http://127.0.0.1:33001/ >/dev/null
+~~~
+
+Open http://127.0.0.1:33001/ and complete the app's first-run setup using the generated password. Keep ".local" private and close first-run setup before allowing anyone else access to this machine. No monitors are preconfigured. Docker reports the image's built-in health check through "docker compose ps".
+
+The project-specific "kuma_data" volume contains the database, monitor configuration, history and account data. Leave it in place when stopping the service with "docker compose down". Store backups privately. The slim rootless variant is intended for checks such as HTTP and TCP. Monitor types that need additional utilities or privileges require separate configuration. [Upstream installation guide](https://github.com/louislam/uptime-kuma#docker)
+
+The Go4pp setup files in this package use Apache-2.0. Upstream software is fetched from the project repositories and registries named in the guide and retains its upstream license.

@@ -1,0 +1,19 @@
+# Node-RED 5.0.10
+
+A private Node-RED editor on loopback with the official multi-platform image pinned by SHA-256. The package uses Node-RED's "adminAuth" bcrypt format and a fresh encryption key for stored flow credentials. There are no packaged workflows. Safe mode prevents flows from running on startup. [Release](https://github.com/node-red/node-red/releases/tag/5.0.10) [Official authentication guide](https://nodered.org/docs/user-guide/runtime/securing-node-red)
+
+Run these commands from this directory with Node.js and Docker Compose v2.30 or newer. Compose reads the bcrypt hash in raw mode so dollar signs are preserved.
+
+~~~sh
+docker pull docker.io/nodered/node-red:5.0.10@sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d
+node setup.mjs
+docker compose config --quiet
+docker compose up -d --wait
+curl -fsS http://127.0.0.1:31880/auth/login
+~~~
+
+Setup generates a private password and uses the pinned image's bcrypt library in a one-shot container without network access. The password is sent through standard input, and setup leaves existing credentials in place. Open http://127.0.0.1:31880/ and use ".local/access.txt" on this machine. Keep ".local" private. The app refuses to start without the expected authentication configuration. The health check verifies that the editor reports credential-based login.
+
+The "node_red_data" volume stores flows and user data. Retain it and a protected copy of ".local/runtime.env" together if you need to restore encrypted credentials. Stop with "docker compose down". The installation starts with safe mode enabled and projects disabled. Deploying a workflow is an explicit action from the authenticated editor. [Official Docker guide](https://nodered.org/docs/getting-started/docker)
+
+The Go4pp setup files in this package use Apache-2.0. Upstream software is fetched from the project repositories and registries named in the guide and retains its upstream license.

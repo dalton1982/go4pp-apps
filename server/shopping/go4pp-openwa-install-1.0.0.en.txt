@@ -1,0 +1,19 @@
+# OpenWA v0.35.0
+
+This local profile starts the official OpenWA gateway and bundled dashboard using SQLite, a private data volume and the Baileys engine. The release tag is v0.35.0 and its published image tag is 0.35.0. The pinned image index supports Linux amd64 and arm64. [Release](https://github.com/rmyndharis/OpenWA/releases/tag/v0.35.0) [Official installation](https://docs.open-wa.org/)
+
+Run the following from this directory using Node.js and Docker Compose v2. Setup generates an initial admin API key and the key-hash pepper in ".local". Existing private files are preserved.
+
+~~~sh
+node setup.mjs
+docker compose config --quiet
+docker compose pull
+docker compose up -d --wait
+curl -fsS http://127.0.0.1:32785/api/health/ready
+~~~
+
+Open http://127.0.0.1:32785/ and use the initial admin API key in ".local/access.txt" on this machine. Keep ".local" private. This deployment profile uses local HTTP, pins the dashboard origin to loopback and disables Docker log retention so startup credentials cannot persist in container logs. The dedicated user inside the image runs OpenWA after the upstream entrypoint prepares the volume.
+
+The private "openwa_data" volume stores the app database, session state and media. The image starts without WhatsApp sessions, paired devices or webhooks. Readiness concerns the gateway and its dependencies. It does not establish WhatsApp connectivity. The image is a third-party WhatsApp client. Keep the default instance unpaired unless a number owner separately authorizes connection. Retain the volume and pepper together when creating a protected backup. [Upstream configuration reference](https://github.com/rmyndharis/OpenWA/blob/v0.35.0/.env.example)
+
+The Go4pp setup files in this package use Apache-2.0. Upstream software is fetched from the project repositories and registries named in the guide and retains its upstream license.

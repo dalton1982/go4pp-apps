@@ -1,0 +1,37 @@
+# LibreChat with Ollama Cloud
+
+LibreChat runs locally with a private MongoDB database. Every generation request goes through the already authenticated Ollama gateway on the host to Ollama Cloud. The sole default model is `deepseek-v4.1-flash:cloud`. The package starts no Ollama engine, downloads no model weights, and provides no local inference fallback. The host holds its own sign-in session. LibreChat and the bridge require no copy of that credential.
+
+## Start a fresh installation
+
+Use Node.js 22 or newer, Docker Engine 28 or newer, and Docker Compose v2. Ollama must already be signed in and reachable from the Docker bridge as `host.docker.internal:11434`. The host gateway's own configuration manages cloud access. Keep its unauthenticated HTTP port off the public network.
+
+```sh
+node setup.mjs
+docker compose --env-file ../librechat-local-runtime/compose.env config --quiet
+docker compose --env-file ../librechat-local-runtime/compose.env up -d --wait
+curl -fsS http://127.0.0.1:13080/health
+```
+
+Open the local LibreChat URL and sign in with the generated owner credentials in the private runtime directory's `first-login.json`. The initializer uses the native LibreChat account service and closes registration. Select **Ollama Cloud** and send a synthetic prompt. A chat request leaves your machine for Ollama Cloud. A synthetic prompt is enough to verify that generation works without using production content.
+
+## Convert an existing installation
+
+Put the updated files in the existing package directory. Run setup with its original private runtime directory and its existing Compose project. Use the same port and named volumes.
+
+```sh
+node setup.mjs --configure-cloud --model deepseek-v4.1-flash:cloud --data .local
+docker compose --env-file .local/compose.env config --quiet
+docker compose --env-file .local/compose.env up -d --wait --remove-orphans
+curl -fsS http://127.0.0.1:13080/health
+```
+
+The setup command preserves the account, database environment, project and port. It replaces the provider configuration and adds a small cloud-only configuration file. Existing extra Compose files for network subnets should still be included as usual. The current networks are `backend`, `models`, and `ingress`. In this local scheme the bridge and database publish no ports. Any old containers belonging to the same project become orphans. Do not add `--volumes` to a stop or migration command if you want to preserve existing data.
+
+An operator can choose another currently available model using `--model <exact-model>:cloud` during setup or migration. The internal bridge advertises and accepts only this exact name. A missing, retired or unavailable model returns an error. The bridge carries only the chat-completions route to the fixed Ollama daemon and never calls an install or pull endpoint.
+
+The web app health check only confirms that LibreChat is responsive. The bridge health check confirms host Ollama connectivity. Successful generation using a synthetic prompt is required to verify the cloud session and model availability. The Compose package pins LibreChat and MongoDB images. It bundles no models or third-party binaries.
+
+[Ollama Cloud](https://docs.ollama.com/cloud) · [Ollama model lifecycle](https://docs.ollama.com/cloud/lifecycle) · [LibreChat license](https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/LICENSE)
+
+The Go4pp setup files in this package use Apache-2.0. Upstream software is fetched from the project repositories and registries named in the guide and retains its upstream license.

@@ -1,0 +1,30 @@
+# Chatwoot Community Edition self-host package
+
+This package runs upstream Chatwoot 4.20.3 Community Edition, PostgreSQL 16 with pgvector, and Redis. All container images are pinned by digest. The bundled source configures a private local profile and does not contain upstream binaries, production credentials, or live support data.
+
+## Start
+
+Requirements are Node.js 22 or newer, Docker Engine with port-publishing isolation fixes (28.0 or later), and Docker Compose v2. Use a Linux host or Docker Desktop with Linux containers. Choose a host with at least 4 GiB available RAM for this standalone profile. The first start consumes time for image downloads and Rails database preparation.
+
+```sh
+node setup.mjs
+docker compose --env-file ../chatwoot-local-runtime/compose.env config --quiet
+docker compose --env-file ../chatwoot-local-runtime/compose.env up -d --wait
+curl -fsS http://127.0.0.1:13060/health
+```
+
+Use `node setup.mjs --port 13061 --project go4pp-chatwoot-other --data ../chatwoot-other-runtime` to create an independent installation. Pass that runtime directory's `compose.env` on every Compose command. The standard health response contains `{"status":"woot"}`. Use `http://127.0.0.1:13060` in the browser, then open the generated `first-login.json` in the selected private directory on the host. The initializer prepares a fresh database and provisions the administrator using Chatwoot's native account builder. It closes the first-run signup gate before starting the web process. General account signup stays disabled. The operating system account owns the deployment and its runtime directory.
+
+The web port binds only to IPv4 loopback. PostgreSQL and Redis have no published ports. The Rails worker, bootstrap, and database share the private backend network. The web container also uses a separate bridge to support loopback publishing. The app, worker, and first-time initializer are capped independently. For a small evaluation, run this stack separately from heavy inference workloads. Docker administrators can inspect environment values inside containers. Keep the runtime directory and engine access private.
+
+## Verify and stop
+
+Check native sign-in with the generated account and create a synthetic inbox or conversation as appropriate. Check that anonymous access to the account API fails and initial installation onboarding redirects after bootstrap. External mail, WhatsApp channels, public access and hosted integrations need their own configuration. To stop while preserving data use `docker compose --env-file ../chatwoot-local-runtime/compose.env down`. Named database and attachment volumes belong to this Compose project.
+
+## Sources and licenses
+
+The package references the first-party Community Edition image for Chatwoot v4.20.3 under the upstream community terms. Chatwoot's enterprise tree has separate terms and is outside this package. PostgreSQL, pgvector and Redis retain their own upstream terms. Installation documentation and notes are bundled separately from the runtime.
+ 
+[Chatwoot release](https://github.com/chatwoot/chatwoot/releases/tag/v4.20.3) · [Docker deployment](https://developers.chatwoot.com/self-hosted/deployment/docker) · [Upstream license](https://github.com/chatwoot/chatwoot/blob/v4.20.3/LICENSE)
+
+The Go4pp setup files in this package use Apache-2.0. Upstream software is fetched from the project repositories and registries named in the guide and retains its upstream license.
