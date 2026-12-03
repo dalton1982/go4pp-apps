@@ -1,0 +1,10 @@
+{
+  "name": "go4pp-p2p-websocket",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test bridge.test.mjs" },
+  "dependencies": { "ws": "8.23.1" }
+}

@@ -1,0 +1,34 @@
+name: Verify public RLA WebSocket replay
+
+on:
+  push:
+    branches:
+      - codex/rla-wss-offsite
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rla-public-wss-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Verify RLA replay on an offsite runner
+        shell: bash
+        env:
+          OFFSITE_RUNNER_KIND: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          test "$OFFSITE_RUNNER_KIND" = github-hosted
+          test "$GITHUB_REPOSITORY" = dalton1982/go4pp-apps
+          test "$GITHUB_REF" = refs/heads/codex/rla-wss-offsite
+          printf '%s\n' "$GITHUB_SHA" | grep -xE '[0-9a-f]{40}' > /dev/null
+          work="$RUNNER_TEMP/go4pp-rla-checkout"
+          git init --quiet "$work"
+          git -C "$work" -c credential.helper= fetch --quiet --depth=1 --no-tags https://github.com/dalton1982/go4pp-apps.git "$GITHUB_SHA"
+          git -C "$work" checkout --quiet --detach FETCH_HEAD
+          bash "$work/tools/offsite-verification/run-offsite.sh" "$work/tools/p2p-websocket" "$work/tools/offsite-verification/peer-id.txt"
