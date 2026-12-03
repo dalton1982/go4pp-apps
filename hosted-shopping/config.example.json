@@ -1,0 +1,12 @@
+{
+  "adminOrigin": "https://admin.example.invalid",
+  "listenPort": 4099,
+  "apps": {
+    "openwa": { "hostname": "shop-openwa.example.invalid", "port": 32785 },
+    "uptime-kuma": { "hostname": "shop-uptime-kuma.example.invalid", "port": 33001 },
+    "chatwoot": { "hostname": "shop-chatwoot.example.invalid", "port": 13060 },
+    "librechat": { "hostname": "shop-librechat.example.invalid", "port": 13080 },
+    "node-red": { "hostname": "shop-node-red.example.invalid", "port": 31880 },
+    "it-tools": { "hostname": "shop-it-tools.example.invalid", "port": 38080 }
+  }
+}

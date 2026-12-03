@@ -1,0 +1,12 @@
+.go4pp-shopping{
+  --shop-bg:var(--admin-surface,#171A1F);--shop-ink:var(--admin-ink,#E8EAED);
+  --shop-line:var(--admin-line,#2A2F37);--shop-accent:var(--admin-active-text,#B3AEFF);
+  color:var(--shop-ink)
+}
+.go4pp-shopping-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.go4pp-shopping-card{padding:1rem;background:var(--shop-bg);border:1px solid var(--shop-line);border-radius:.75rem}
+.go4pp-shopping-card header,.go4pp-shopping-card footer,.go4pp-shopping-card dl{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.go4pp-shopping-card header span{min-width:2rem;text-align:center;color:var(--shop-accent)}
+.go4pp-shopping-card h3,.go4pp-shopping-card dd{margin:0}
+.go4pp-shopping-card dl div{min-width:5rem}
+.go4pp-shopping-card a{color:var(--shop-accent)}

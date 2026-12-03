@@ -1,5 +1,55 @@
 # Go4pp public web apps
 
+## Install Go4pp
+
+| Package | Download and verify | Use it for |
+| --- | --- | --- |
+| Local admin 0.1.3 | [ZIP](https://raw.githubusercontent.com/dalton1982/go4pp-apps/c3ae355e0906481f0e89fb9b4a8ff1f6d7e40d97/downloads/go4pp-local-admin-0.1.3.zip) · [SHA-256](https://raw.githubusercontent.com/dalton1982/go4pp-apps/c3ae355e0906481f0e89fb9b4a8ff1f6d7e40d97/downloads/go4pp-local-admin-0.1.3.sha256) · [Guide](docs/local-admin-0.1.3.md) | Standalone local accounts, public portal control, capacity plans and monitoring. |
+| Public portal 0.1.0 | [ZIP](https://raw.githubusercontent.com/dalton1982/go4pp-apps/65fe9a47c955e64ae26af02ab71b2c357bb415a1/server/go4pp-public-portal-0.1.0.zip) · [SHA-256](https://raw.githubusercontent.com/dalton1982/go4pp-apps/65fe9a47c955e64ae26af02ab71b2c357bb415a1/server/SHA256SUMS.txt) | The public Go4pp site, guides and built-in Shopping. |
+| RLA node 0.7.0 | [Linux x86-64](https://go4pp.com/rede/downloads/0.7.0/go4pp-rla-node-0.7.0-linux-amd64.tar.gz) · [Windows x86-64](https://go4pp.com/rede/downloads/0.7.0/go4pp-rla-node-0.7.0-windows-amd64.zip) · [Apache 2.0 source](https://go4pp.com/rede/downloads/0.7.0/go4pp-rla-node-0.7.0-source-apache-2.0.zip) · [Installation and checksums](https://go4pp.com/rede/docs/instalacao/?lang=en) | Verify and synchronize the official blockchain with a native observer. |
+| RLA HTTPS connector 0.1.0 | [ZIP](https://raw.githubusercontent.com/dalton1982/go4pp-apps/ad166645aca100eac48f0d5e5c32f93130081450/downloads/go4pp-rla-p2p-connector-0.1.0.zip) · [SHA-256](https://raw.githubusercontent.com/dalton1982/go4pp-apps/ad166645aca100eac48f0d5e5c32f93130081450/downloads/go4pp-rla-p2p-connector-0.1.0.sha256) · [Guide](docs/rla-p2p-websocket.md) | Connect a native node to the published observer through outbound HTTPS/WebSocket. |
+| Shopping server apps 1.0.0 | [ZIPs, SHA-256 and per-app guides](server/shopping/README.md) · [Hosted admin integration](hosted-shopping/README.md) | Run OpenWA, Uptime Kuma, Chatwoot, LibreChat with Ollama Cloud, Node-RED and IT-Tools with Docker Compose. |
+
+### Local admin and public portal
+
+Use Node.js 22 or newer. Verify the SHA-256 before extracting each archive into its own folder.
+
+From the local admin folder, run:
+
+```sh
+node setup.mjs
+node server.mjs
+```
+
+Open [localhost:18791](http://localhost:18791/) and use the generated account from `.local/first-login.json` privately. In the local admin you can start its bundled public portal. To run the separate public portal ZIP directly, extract it and run `node server.mjs` from the extracted directory.
+
+### RLA observer
+
+Verify the node archive and the [official genesis](https://go4pp.com/rede/genese-cinema.json). Extract the public connector and run the following from its directory with Node.js 22 or newer:
+
+```sh
+npm ci --omit=dev --ignore-scripts
+npm start
+```
+
+Keep the connector open. Set up a fresh native node home with the verified genesis and the peer configuration in the [connector guide](docs/rla-p2p-websocket.md). The native node dials through `127.0.0.1:28556` and independently verifies the official chain. Use the guide's sync verification to check the observer's hashes.
+
+### Docker apps
+
+Extract each verified server app ZIP into its own directory. Use Docker Compose v2 and follow the setup steps in the [server package guide](server/shopping/README.md). For example, from the extracted OpenWA ZIP:
+
+```sh
+node setup.mjs
+docker compose config --quiet
+docker compose pull
+docker compose up -d --wait
+curl -fsS http://127.0.0.1:32785/api/health/ready
+```
+
+The Chatwoot and LibreChat packages use private Compose environment files produced by their setup scripts. The [LibreChat guide](server/shopping/go4pp-librechat-ollama-install-1.0.0.en.txt) uses Ollama Cloud for model inference. Use the [hosted integration](hosted-shopping/README.md) to add the six apps to a Go4pp admin with its menu and per-app resource links.
+
+## Browser apps
+
 Four browser apps under Apache-2.0. Three directories contain standalone web apps. RLA Checksum is the single-file bundle used by the Go4pp App Store installer.
 
 | Directory | App |
@@ -32,14 +82,10 @@ Download the ZIPs and checksum list to the same folder. Run `sha256sum --check S
 
 ## Publish an installable app
 
-Register your public GitHub commit, release asset name, exact size and SHA-256 through the [publisher form](https://go4pp.com/rede/apps/publicar/). Sign the two operations locally and confirm them on RLA. The catalog verifies the registered release before installing it in the browser.
+Register your public GitHub commit, release asset name, exact size and SHA-256 through the [publisher form](https://go4pp.com/rede/apps/publicar/). Sign the two operations locally and confirm them on RLA. Open [Community apps in the Go4pp admin](https://admin.go4pp.com/apps#comunidade) and search for the registered repository. The catalog verifies the registered release before installing it in the browser.
 
 Read the [package format and troubleshooting guide](https://go4pp.com/rede/apps/formato.txt) for ZIP rules and installation errors.
 
 ## License
 
 [Apache License 2.0](LICENSE). Each app's NOTICE is included in its directory and release package.
-
-## Run the Go4pp public portal on your machine
-
-[Download the portal server ZIP](server/go4pp-public-portal-0.1.0.zip) and [verify its SHA-256](server/SHA256SUMS.txt). Extract it and run `node server.mjs` using Node.js 22. The local portal includes public guides, built-in app downloads and the Shopping. It has a public read-only profile.
