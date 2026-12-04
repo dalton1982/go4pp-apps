@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+repo=$(git rev-parse --show-toplevel)
+if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then
+    exec python3 "$repo/scripts/check-secrets.py" pre-push
+fi
+exec python "$repo/scripts/check-secrets.py" pre-push
