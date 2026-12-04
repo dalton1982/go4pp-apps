@@ -48,6 +48,16 @@ curl -fsS http://127.0.0.1:32785/api/health/ready
 
 The Chatwoot and LibreChat packages use private Compose environment files produced by their setup scripts. The [LibreChat guide](server/shopping/go4pp-librechat-ollama-install-1.0.0.en.txt) uses Ollama Cloud for model inference. Use the [hosted integration](hosted-shopping/README.md) to connect the six packaged apps to your admin and show their resource measurements.
 
+## Agent Skill (`SKILL.md`)
+
+Install the official Go4pp Agent Skill in Claude Code, Codex, Cursor, GitHub Copilot or Antigravity:
+
+```sh
+npx skills add dalton1982/go4pp-apps
+```
+
+See [skills/go4pp-network/SKILL.md](skills/go4pp-network/SKILL.md) for the public read-only MCP endpoint (`https://go4pp.com/rede/mcp`, Official MCP Registry `com.go4pp/official`) and SHA-256 verification rules.
+
 ## Shopping catalog
 
 The [public Go4pp Shopping](https://go4pp.com/rede/apps/) lists official apps, self-hosted server packages and browser tools. The community area lists registrations with installable packages.
