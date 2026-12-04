@@ -19,7 +19,7 @@ const secure = {
   "X-Robots-Tag": "noindex, nofollow",
 };
 
-export async function renderLaunch(request, { config, key, authorize }) {
+export async function renderLaunch(request, { config, key, authorize, authorizeOwner }) {
   const url = new URL(request.url);
   const id = ADMIN_PATH.exec(url.pathname)?.[1];
   if (url.origin !== config.adminOrigin || !id) return null;
@@ -31,6 +31,9 @@ export async function renderLaunch(request, { config, key, authorize }) {
   }
   const app = config.apps.get(id);
   if (!app) return new Response("Application unavailable", {status:404, headers:secure});
+  if (app.ownerOnly && (typeof authorizeOwner !== "function" || await authorizeOwner(request) !== true)) {
+    return new Response("Owner authorization required", {status:403, headers:secure});
+  }
   const headers = {...secure, "Content-Type":"text/html; charset=utf-8",
     "Content-Security-Policy":"default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action " + app.origin};
   if (request.method === "HEAD") return new Response(null, {status:200, headers});

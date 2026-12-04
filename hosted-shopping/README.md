@@ -1,6 +1,6 @@
 # Shopping integration for a hosted Go4pp admin
 
-This Node.js 22 reference integrates the six packaged server apps into an authenticated admin. It includes the Shopping cards, launch route, app session gateway and shared menu. The hosting operator provides the admin, its existing authorization, TLS, the resource collector and the application processes.
+This Node.js 22 reference connects provisioned server apps and browser tools to an authenticated admin. It provides the Shopping cards, server launch route, app session gateway and shared menu. The hosting operator provides the admin, its authorization, TLS, the resource collector and the processes listed in its configuration.
 
 See the [community integration](community/README.md) for the authenticated RLA catalog and browser package installer.
 
@@ -23,9 +23,13 @@ Route only the listed app hosts to the gateway's configured loopback HTTP listen
 
 ## Connect the admin
 
-- Render `shoppingHTML(config, {sources, lang})` on the signed-in `/apps` page and load [cards.css](cards.css). Mark the server route and authenticated HTML private and non-cacheable.
+- Render `shoppingHTML(config, {sources, lang, isOwner})` on the signed-in `/apps` page and load [cards.css](cards.css). Set `isOwner` from your server-side authorization. Mark the server route and authenticated HTML private and non-cacheable.
 - Mount `renderLaunch` at `/apps/abrir/:id` behind the operator authorization for opening server applications. When adapting a server request to the web Request type, construct its URL from the configured admin origin.
 - Wire `/programas?projeto=go4pp-shop-<id>` to the matching Compose project. Render CPU and RAM only from that project's collector. The menu uses the admin's `/painel`, `/apps#shopping` and the wallet and invitations sections of `/facil`.
+
+The example config lists the [six packaged server apps](../server/shopping/README.md). Optionally configure independently provisioned Cap, OpenProject and OpenSEO instances under `apps`. These three require `authorizeOwner` at launch, in addition to normal server-app authorization. Preserve the upstream login or configure its own supported identity integration.
+
+Add a browser tool ID to `tools` once the admin serves that package. Mount [RLA Checksum](../checksum/) at `/apps/ferramentas/rla-checksum/`, [RLA Workbench](../workbench/) at `/apps/ferramentas/rla-workbench/` and [OpenWp](../apps/openwp/) at `/apps/ferramentas/openwp/`. Keep each tool's relative assets under its own path. Browser tools execute in the browser and have no server resource card.
 
 ```js
 import { readFile } from "node:fs/promises";
@@ -40,6 +44,7 @@ const response = await renderLaunch(request, {
   config,
   key,
   authorize: canOpenServerApps,
+  authorizeOwner: isOwner,
 });
 ```
 

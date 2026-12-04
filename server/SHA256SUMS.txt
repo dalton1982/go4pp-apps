@@ -1,1 +1,2 @@
 195c35260feaa15fe99a17cead970f044778a7d3436c1aecb014a49a1db1e185  go4pp-public-portal-0.1.0.zip
+dc3064dce9476492bebde38cd66734fe63d8f726011f143a1b903feb0fd1b034  go4pp-public-portal-0.1.1.zip

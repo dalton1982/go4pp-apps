@@ -173,7 +173,7 @@ export function createCommunityShopping({ fetcher = globalThis.fetch, now = Date
       throw new ShoppingError(400, 'invalid_catalog_cursor');
     }
     const page = await getPage(cursor);
-    const items = page.entries.map(entry => entry.item).filter(item => item.expiresAt > now() / 1000);
+    const items = page.entries.map(entry => entry.item).filter(item => item.install && item.expiresAt > now() / 1000);
     return response({ chain: CHAIN, status: 'available', items, truncated: page.truncated, next: page.next });
   }
 

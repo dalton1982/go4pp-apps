@@ -1,6 +1,6 @@
 # Community catalog and browser installer
 
-The browser installer reads GitHub releases recorded on the public RLA mainnet. It installs a verified single-file app in the current browser's IndexedDB. The existing publisher form prepares records for local wallet signing. The host administrator deploys server packages separately.
+The browser installer reads GitHub releases recorded on the public RLA mainnet. The catalog shows active registrations with a browser package. The installer verifies the package and installs a single-file app in the current browser's IndexedDB. The publisher form prepares records for local wallet signing. The host administrator deploys server packages separately.
 
 This reference contains the community catalog handler and browser modules used by the hosted Go4pp admin. It expects Node.js 22 or newer and a production browser that supports Web Crypto, IndexedDB and the Streams APIs.
 

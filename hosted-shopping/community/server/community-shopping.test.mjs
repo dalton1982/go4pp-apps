@@ -120,6 +120,16 @@ test('paged catalog entries hand off only the exact release validated against th
   assert.deepEqual(calls, ['/rede/apps/catalogo.json?apos=r1', '/rede/apps/catalogo.json?apos=r1', PATH]);
 });
 
+test('link-only registrations do not appear and do not hide the next page', async () => {
+  const { call } = fixture(url => url.searchParams.has('apos')
+    ? catalog([manifest()])
+    : catalog([manifest({ resourceId: 'r1', download: undefined })], { truncated: true, next: 'r1' }));
+  const first = await (await call(CATALOG)).json();
+  assert.deepEqual(first, { chain: 'rla-mainnet-1', status: 'available', items: [], truncated: true, next: 'r1' });
+  const second = await (await call(CATALOG + '?apos=r1')).json();
+  assert.equal(second.items[0].install.url, PATH);
+});
+
 test('catalog blocks malformed cursors and noncanonical GitHub or publisher metadata', async () => {
   for (const entry of [manifest({ source_url: 'https://github.com/fixture/browser-app/tree/main' }),
     manifest({ homepage: 'http://browser-app.org/' }), manifest({ publisher: 'service' }),

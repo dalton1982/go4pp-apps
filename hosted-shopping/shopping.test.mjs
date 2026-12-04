@@ -209,6 +209,33 @@ test("cards display only fresh per-app samples and only configured projects", ()
   assert.match(shoppingHTML(config, {lang:"constructor"}), /Shopping de apps/);
 });
 
+test("the approved catalog matches the integrated apps and hides owner apps from other users", async () => {
+  const tools = ["rla-checksum", "rla-workbench", "openwp"];
+  const ports = { ...appPorts, cap:4107, openproject:4108, openseo:4109 };
+  const apps = Object.fromEntries(Object.entries(ports).map(([id,port]) =>
+    [id,{hostname:"shop-" + id + ".example.invalid",port}]));
+  const current = createShoppingConfig({adminOrigin:ADMIN,listenPort:4099,apps,tools});
+  assert.equal(current.apps.size,9);
+  assert.equal(current.tools.size,3);
+  assert.equal(shoppingHTML(current,{isOwner:true}).match(/<article/g).length,12);
+  const viewer = shoppingHTML(current);
+  assert.equal(viewer.match(/<article/g).length,9);
+  for (const id of tools) assert.ok(viewer.includes("/apps/ferramentas/" + id + "/"));
+  for (const id of ["cap","openproject","openseo"]) {
+    assert.ok(!viewer.includes("/apps/abrir/" + id));
+    const request = new Request(ADMIN + "/apps/abrir/" + id);
+    const params = {config:current,key:secret,authorize:() => true};
+    assert.equal((await renderLaunch(request,params)).status,403);
+    assert.equal((await renderLaunch(request,{...params,authorizeOwner:() => true})).status,200);
+  }
+  for (const id of ["open-higgsfield","voicestudio","appflowy","openwhispr","cal-diy"]) {
+    assert.throws(() => createShoppingConfig({adminOrigin:ADMIN,listenPort:4099,apps:{
+      [id]:{hostname:"shop-" + id + ".example.invalid",port:4110},
+    }}), /approved hostname/);
+    assert.throws(() => createShoppingConfig({adminOrigin:ADMIN,listenPort:4099,apps:{},tools:[id]}), /approved ID/);
+  }
+});
+
 test("configuration rejects aliases to the admin origin, unknown apps and gateway loops", () => {
   assert.throws(() => createShoppingConfig({adminOrigin:ADMIN, listenPort:4099,
     apps:{openwa:{hostname:"admin.example.invalid",port:4101}}}), /distinct/);

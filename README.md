@@ -4,8 +4,8 @@
 
 | Package | Download and verify | Use it for |
 | --- | --- | --- |
-| Local admin 0.1.3 | [ZIP](https://raw.githubusercontent.com/dalton1982/go4pp-apps/c3ae355e0906481f0e89fb9b4a8ff1f6d7e40d97/downloads/go4pp-local-admin-0.1.3.zip) · [SHA-256](https://raw.githubusercontent.com/dalton1982/go4pp-apps/c3ae355e0906481f0e89fb9b4a8ff1f6d7e40d97/downloads/go4pp-local-admin-0.1.3.sha256) · [Guide](docs/local-admin-0.1.3.md) | Standalone local accounts, public portal control, capacity plans and monitoring. |
-| Public portal 0.1.0 | [ZIP](https://raw.githubusercontent.com/dalton1982/go4pp-apps/65fe9a47c955e64ae26af02ab71b2c357bb415a1/server/go4pp-public-portal-0.1.0.zip) · [SHA-256](https://raw.githubusercontent.com/dalton1982/go4pp-apps/65fe9a47c955e64ae26af02ab71b2c357bb415a1/server/SHA256SUMS.txt) | The public Go4pp site, guides and built-in Shopping. |
+| Local admin 0.1.4 | [ZIP](https://raw.githubusercontent.com/dalton1982/go4pp-apps/main/downloads/go4pp-local-admin-0.1.4.zip) · [SHA-256](downloads/go4pp-local-admin-0.1.4.sha256) · [Guide](docs/local-admin-0.1.4.md) | Standalone accounts, portal control, capacity plans and monitoring. |
+| Public portal 0.1.1 | [ZIP](https://raw.githubusercontent.com/dalton1982/go4pp-apps/main/server/go4pp-public-portal-0.1.1.zip) · [SHA-256](server/SHA256SUMS.txt) | Public Go4pp site, guides and three local browser tools. |
 | RLA node 0.7.0 | [Linux x86-64](https://go4pp.com/rede/downloads/0.7.0/go4pp-rla-node-0.7.0-linux-amd64.tar.gz) · [Windows x86-64](https://go4pp.com/rede/downloads/0.7.0/go4pp-rla-node-0.7.0-windows-amd64.zip) · [Apache 2.0 source](https://go4pp.com/rede/downloads/0.7.0/go4pp-rla-node-0.7.0-source-apache-2.0.zip) · [Installation and checksums](https://go4pp.com/rede/docs/instalacao/?lang=en) | Verify and synchronize the official blockchain with a native observer. |
 | RLA HTTPS connector 0.1.0 | [ZIP](https://raw.githubusercontent.com/dalton1982/go4pp-apps/ad166645aca100eac48f0d5e5c32f93130081450/downloads/go4pp-rla-p2p-connector-0.1.0.zip) · [SHA-256](https://raw.githubusercontent.com/dalton1982/go4pp-apps/ad166645aca100eac48f0d5e5c32f93130081450/downloads/go4pp-rla-p2p-connector-0.1.0.sha256) · [Guide](docs/rla-p2p-websocket.md) | Connect a native node to the published observer through outbound HTTPS/WebSocket. |
 | Shopping server apps 1.0.0 | [ZIPs, SHA-256 and per-app guides](server/shopping/README.md) · [Hosted admin integration](hosted-shopping/README.md) | Run OpenWA, Uptime Kuma, Chatwoot, LibreChat with Ollama Cloud, Node-RED and IT-Tools with Docker Compose. |
@@ -46,20 +46,19 @@ docker compose up -d --wait
 curl -fsS http://127.0.0.1:32785/api/health/ready
 ```
 
-The Chatwoot and LibreChat packages use private Compose environment files produced by their setup scripts. The [LibreChat guide](server/shopping/go4pp-librechat-ollama-install-1.0.0.en.txt) uses Ollama Cloud for model inference. Use the [hosted integration](hosted-shopping/README.md) to add the six apps to a Go4pp admin with its menu and per-app resource links.
+The Chatwoot and LibreChat packages use private Compose environment files produced by their setup scripts. The [LibreChat guide](server/shopping/go4pp-librechat-ollama-install-1.0.0.en.txt) uses Ollama Cloud for model inference. Use the [hosted integration](hosted-shopping/README.md) to connect the six packaged apps to your admin and show their resource measurements.
 
-## Browser apps
+## Shopping catalog
 
-Four browser apps under Apache-2.0. Three directories contain standalone web apps. RLA Checksum is the single-file bundle used by the Go4pp App Store installer.
+The [hosted Go4pp Shopping](https://admin.go4pp.com/apps#shopping) lists apps connected to the admin and tools that open in the browser. The community area lists registrations with installable packages.
 
-| Directory | App |
+| Type | Apps |
 | --- | --- |
-| [checksum](checksum/) | RLA Checksum is installed from the [Go4pp App Store](https://go4pp.com/rede/apps/) and verifies a file using browser Web Crypto. |
-| [workbench](workbench/) | [RLA Workbench](https://go4pp.com/rede/apps/lab/) reads the public RLA gateway without credentials and calculates file SHA-256 locally. |
-| [claquete-launcher](claquete-launcher/) | [Claquete Launcher](https://go4pp.com/rede/apps/claquete/) opens an HTTPS instance configured by the user. |
-| [maestro-launcher](maestro-launcher/) | [Maestro Launcher](https://go4pp.com/rede/apps/maestro/) opens an HTTPS instance configured by the user. |
+| Packaged server apps | OpenWA, Uptime Kuma, Chatwoot, LibreChat with Ollama Cloud, Node-RED and IT-Tools |
+| Owner-managed server instances | Cap, OpenProject and OpenSEO |
+| Browser tools | [RLA Checksum](checksum/), [RLA Workbench](workbench/) and [OpenWp](apps/openwp/) |
 
-The two launchers are integration shortcuts. Their source covers only the installer and address settings. Access and sign-in are handled by the chosen instance.
+The public reference [catalog](hosted-shopping/config.mjs) contains these supported apps. Each admin selects the server apps it has provisioned and the browser tools it serves. The [Claquete](https://github.com/dalton1982/claquete) and [Maestro](https://github.com/dalton1982/maestro) repositories provide their own app distributions. Earlier portal packages include launcher shortcuts for those apps.
 
 ## Run locally
 
@@ -74,9 +73,9 @@ python -m http.server 8000 --bind 127.0.0.1
 Version the public apps with a `vMAJOR.MINOR.PATCH` release tag. Use a major increment for breaking changes, minor for backward-compatible features, and patch for fixes. The current package set is `1.0.0`.
 
 1. Update the changed apps and their documentation. Update the cache version in each app's `sw.js` when files listed in its cache change. Keep the manifest scope and start URL relative.
-2. Verify installation, launch behavior, and offline loading from the selected release tree. Confirm that Workbench hashes local files without upload and each launcher saves only its instance address.
-3. Package each standalone web app's eleven files at its ZIP root. Package Checksum with only its self-contained index.html, using ZIP Store or Deflate. Keep its README, LICENSE, NOTICE and runtime contract in the repository.
-4. Generate `SHA256SUMS.txt` from the exact release ZIPs and verify that the ZIP contents match the tagged source. Attach the four ZIPs and the checksum list to the release. The repository contains the source and checksum list.
+2. Verify installation, launch behavior, and offline loading from the selected release tree. Confirm that Workbench hashes local files without upload and that OpenWp builds the conversation link locally.
+3. Package the standalone web app using the files listed in its README. Package Checksum with only its self-contained index.html, using ZIP Store or Deflate. Keep its README, LICENSE, NOTICE and runtime contract in the repository.
+4. Generate `SHA256SUMS.txt` from the exact release ZIPs and verify that the ZIP contents match the tagged source. Attach the updated ZIPs and the checksum list to the release. Keep historical release checksums with their original files.
 
 Download the ZIPs and checksum list to the same folder. Run `sha256sum --check SHA256SUMS.txt` on Linux, or compare each Windows `Get-FileHash -Algorithm SHA256` result with its checksum.
 

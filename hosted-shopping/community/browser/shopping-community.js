@@ -84,7 +84,7 @@ function matches(item, search) {
 }
 
 function validItem(item) {
-  if (!item || typeof item.name !== "string" || typeof item.source_url !== "string" ||
+  if (!item?.install || typeof item.name !== "string" || typeof item.source_url !== "string" ||
       !/^r[1-9][0-9]{0,17}$/.test(item.resourceId) || !item.source_url.startsWith("https://github.com/") ||
       !item.source_url.match(safeGitHub)?.[2]) return false;
   try {
