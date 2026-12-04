@@ -2,7 +2,7 @@
 
 This self-host package starts a standalone Go4pp administration panel and can run the bundled open-source public portal as a separate, managed local process. It uses new local accounts and a loopback-only listener. Node.js 22 or newer is required. The app has no npm dependencies.
 
-[Current release and installation guide](local-admin-0.1.4.md)
+[Current release and installation guide](local-admin-0.1.5.md)
 
 ## Set up an isolated installation
 

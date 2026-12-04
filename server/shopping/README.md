@@ -11,6 +11,6 @@ These source packages install upstream apps on a server you control. Each ZIP co
 | Node-RED | [ZIP](go4pp-node-red-server-1.0.0.zip) | [Install](go4pp-node-red-install-1.0.0.en.txt) |
 | IT-Tools | [ZIP](go4pp-it-tools-server-1.0.0.zip) | [Install](go4pp-it-tools-install-1.0.0.en.txt) |
 
-[Checksum manifest](SHA256SUMS) · [Go4pp Shopping](https://admin.go4pp.com/apps#shopping) · [OpenWp web app source](../../apps/openwp/)
+[Checksum manifest](SHA256SUMS) · [Go4pp Shopping](https://go4pp.com/rede/apps/) · [OpenWp web app source](../../apps/openwp/)
 
 Keep account setup, persistent data and credentials in the installation host. Use the upstream project guides for production HTTPS and any business-account integration.
